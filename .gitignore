@@ -5,6 +5,5 @@
 dist/
 build/
 
-# Ignore generated digests but keep the directory and the sample
+# Ignore generated digests but keep the directory (.gitkeep)
 outputs/digests/*.md
-!outputs/digests/2026-04-03.md
