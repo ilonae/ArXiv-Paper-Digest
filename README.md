@@ -64,7 +64,7 @@ docker compose up   # starts Ollama sidecar + agent
 
 ## Scheduled runs
 
-`.github/workflows/daily-digest.yml` runs at 07:00 UTC and commits the digest back to the repo. Trigger manually from **Actions → Run workflow** to test.
+`.github/workflows/daily-digest.yml` runs at 07:00 UTC and uploads the day's digest as a workflow artifact — download it from the run's **Artifacts** section (kept 30 days). Generated digests are not committed to the repo. Trigger manually from **Actions → Run workflow** to test.
 
 ## Querying the memory store
 
