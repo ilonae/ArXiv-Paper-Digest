@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arxiv-paper-digest"
-version = "0.1.0"
+version = "0.1.1"
 description = "A configurable daily ArXiv digest agent — filter and summarise papers in any research area"
 readme = "README.md"
 license = { file = "LICENSE" }
