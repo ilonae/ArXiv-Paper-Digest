@@ -5,9 +5,6 @@ on:
     - cron: "0 7 * * *"   # 07:00 UTC every morning
   workflow_dispatch:        # allow manual trigger from the Actions tab
 
-permissions:
-  contents: write           # needed to push the committed digest
-
 jobs:
   digest:
     runs-on: ubuntu-latest
@@ -43,11 +40,10 @@ jobs:
           AGENT_OLLAMA_URL: http://localhost:11434
         run: python main.py
 
-      - name: Commit digest
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add outputs/digests/
-          git diff --staged --quiet \
-            || git commit -m "digest: $(date -u +%Y-%m-%d) [skip ci]"
-          git push
+      - name: Upload digest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-digest
+          path: outputs/digests/*.md
+          if-no-files-found: warn
+          retention-days: 30
