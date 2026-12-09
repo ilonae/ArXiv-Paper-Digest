@@ -25,11 +25,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if args.dry_run:
-        import tools.semantic_filter as sf
-        sf.should_summarise = lambda state: "skip"
-
-    graph = build_graph()
+    graph = build_graph(dry_run=args.dry_run)
     final = graph.invoke({
         "messages":        [HumanMessage(content="Run daily digest.")],
         "raw_papers":      [],

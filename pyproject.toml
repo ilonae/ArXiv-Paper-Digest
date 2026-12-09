@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "arxiv-xai-digest"
+name = "arxiv-paper-digest"
 version = "0.1.0"
 description = "A configurable daily ArXiv digest agent — filter and summarise papers in any research area"
 readme = "README.md"
@@ -36,8 +36,8 @@ dependencies = [
 arxiv-digest = "agent.cli:main"
 
 [project.urls]
-Repository = "https://github.com/ilonae/research-agent"
-"Bug Tracker" = "https://github.com/ilonae/research-agent/issues"
+Repository = "https://github.com/ilonae/ArXiv-Paper-Digest"
+"Bug Tracker" = "https://github.com/ilonae/ArXiv-Paper-Digest/issues"
 
 [project.optional-dependencies]
 dev = [

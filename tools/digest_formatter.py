@@ -14,6 +14,22 @@ _llm = ChatOllama(model=OLLAMA_MODEL, base_url=OLLAMA_URL, temperature=0.2)
 _PROMPT = load_prompt("summarise_paper")
 
 
+def _abstract_snippet(abstract: str, limit: int = 250) -> str:
+    return abstract[:limit] + ("..." if len(abstract) > limit else "")
+
+
+def _assemble(summarised: list[dict]) -> str:
+    """Render the list of summarised papers as a Markdown digest."""
+    lines = [f"# ArXiv Digest — {datetime.now().strftime('%Y-%m-%d')}\n"]
+    for i, p in enumerate(summarised, 1):
+        lines.append(f"## {i}. {p['title']}")
+        lines.append(f"**Matched:** {', '.join(p['matched'])}")
+        lines.append(f"\n{p['summary']}\n")
+        lines.append(f"{p['url']}\n")
+        lines.append("---\n")
+    return "\n".join(lines)
+
+
 def summarise_papers(state):
     """Generate 2-sentence LLM summaries and assemble Markdown"""
     summarised = []
@@ -28,22 +44,35 @@ def summarise_papers(state):
             paper["summary"] = response.content
         except Exception as e:
             logger.warning("LLM failed for '%s': %s", paper["title"], e)
-            paper["summary"] = paper["abstract"][:250] + "..."
+            paper["summary"] = _abstract_snippet(paper["abstract"])
         summarised.append(paper)
-
-    lines = [f"# ArXiv Digest — {datetime.now().strftime('%Y-%m-%d')}\n"]
-    for i, p in enumerate(summarised, 1):
-        lines.append(f"## {i}. {p['title']}")
-        lines.append(f"**Keywords matched:** {', '.join(p['matched'])}")
-        lines.append(f"\n{p['summary']}\n")
-        lines.append(f"{p['url']}\n")
-        lines.append("---\n")
 
     return {
         **state,
         "relevant_papers": summarised,
-        "digest": "\n".join(lines),
+        "digest": _assemble(summarised),
         "messages": state["messages"] + [
             AIMessage(content="Digest complete.")
+        ],
+    }
+
+
+def summarise_papers_dry(state):
+    """Dry-run summariser: skip the LLM and use a truncated abstract.
+
+    Used by ``build_graph(dry_run=True)`` to exercise the full pipeline
+    (fetch, memory, semantic filter, save) without needing Ollama.
+    """
+    summarised = []
+    for paper in state["relevant_papers"]:
+        paper["summary"] = _abstract_snippet(paper["abstract"])
+        summarised.append(paper)
+
+    return {
+        **state,
+        "relevant_papers": summarised,
+        "digest": _assemble(summarised),
+        "messages": state["messages"] + [
+            AIMessage(content="Digest complete (dry-run, no LLM).")
         ],
     }

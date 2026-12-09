@@ -33,6 +33,19 @@ def filter_relevant(state):
     if not state["raw_papers"]:
         return {**state, "relevant_papers": []}
 
+    if not ANCHORS:
+        logger.warning(
+            "AGENT_ANCHORS is empty — set sentences describing your research "
+            "interests (see README) or no papers can pass the semantic filter."
+        )
+        return {
+            **state,
+            "relevant_papers": [],
+            "messages": state["messages"] + [
+                AIMessage(content="No anchors configured; 0 relevant papers.")
+            ],
+        }
+
     model = _encoder()
     anchor_vecs = model.encode(ANCHORS, normalize_embeddings=True)
 

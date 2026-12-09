@@ -30,8 +30,8 @@ arxiv-digest --dry-run    # skip LLM, test the rest of the pipeline
 Or from source:
 
 ```bash
-git clone https://github.com/ilonae/research-agent
-cd research-agent
+git clone https://github.com/ilonae/ArXiv-Paper-Digest
+cd ArXiv-Paper-Digest
 pip install -e ".[dev]"
 ```
 
