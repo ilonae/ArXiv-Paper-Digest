@@ -3,8 +3,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/ilonae/research-agent
-cd research-agent
+git clone https://github.com/ilonae/ArXiv-Paper-Digest
+cd ArXiv-Paper-Digest
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env   # fill in your anchors
